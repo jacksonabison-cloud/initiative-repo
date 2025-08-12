@@ -1,0 +1,16 @@
+steps:
+  - name: 'ubuntu'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        echo "Building initiative-repo"
+
+  # This step triggers Build B (common-repo build) by submitting its source
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args:
+      - 'builds'
+      - 'submit'
+      - '--config=cloudbuild.yaml'
+      - '--substitutions=_CUSTOM_VAR=foo'
+      - 'https://github.com/jacksonabison-cloud/common-repo.git'
